@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102d3d" />
+  <meta name="description" content="RUTALIA conecta pasajeros y transportistas. Consulta horarios, reserva tu asiento y organiza mejor cada recorrido." />
+  <title>RUTALIA | Tu ruta, tu asiento, tu destino</title>
+  <style>
+    :root{
+      --navy:#102d3d;
+      --navy-2:#183f50;
+      --green:#20a66a;
+      --green-dark:#148453;
+      --mint:#eaf8f1;
+      --orange:#f59a3b;
+      --ink:#182b36;
+      --muted:#647681;
+      --line:#e4ecef;
+      --paper:#f7faf9;
+      --white:#fff;
+      --shadow:0 18px 50px rgba(16,45,61,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    button,a{ -webkit-tap-highlight-color:transparent }
+    .container{width:min(1160px,calc(100% - 44px));margin:0 auto}
+    .section{padding:92px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green-dark);font-size:.76rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--orange);border-radius:2px}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{letter-spacing:-.035em;line-height:1.1}
+    h1{font-size:clamp(2.8rem,6.4vw,5.35rem);margin:18px 0 20px}
+    h2{font-size:clamp(2rem,4vw,3.25rem);margin:14px 0 16px}
+    h3{font-size:1.22rem;margin:0 0 10px}
+    .lead{font-size:1.08rem;color:var(--muted);max-width:640px}
+    .section-head{max-width:720px;margin-bottom:42px}
+    .section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+    .section-head.center .lead{margin-left:auto;margin-right:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 21px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-size:.94rem}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:var(--green);color:white;box-shadow:0 10px 22px rgba(32,166,106,.24)}
+    .btn-primary:hover{background:var(--green-dark);box-shadow:0 14px 26px rgba(32,166,106,.28)}
+    .btn-light{background:#fff;color:var(--navy)}
+    .btn-outline{background:transparent;color:var(--navy);border:1px solid #cad8dd}
+    .btn-outline:hover{background:#f2f7f6}
+    .btn-orange{background:var(--orange);color:#1d3039}
+    .btn-sm{padding:10px 16px;font-size:.87rem}
+    .icon{width:21px;height:21px;display:inline-block;flex:0 0 auto}
+
+    /* Header */
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,236,239,.85)}
+    .nav-wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-.055em;font-size:1.48rem;color:var(--navy)}
+    .brand-mark{width:39px;height:39px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;box-shadow:0 7px 16px rgba(32,166,106,.2)}
+    .brand small{display:block;color:#82919a;font-size:.55rem;letter-spacing:.15em;line-height:1.1;margin-top:1px;font-weight:800}
+    .nav-links{display:flex;align-items:center;gap:27px;color:#4b606b;font-size:.9rem;font-weight:700}
+    .nav-links a:hover{color:var(--green-dark)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;width:44px;height:44px;align-items:center;justify-content:center;color:var(--navy);cursor:pointer}
+
+    /* Hero */
+    .hero{padding:24px 0 58px;background:linear-gradient(180deg,#f4faf7 0%,#fff 100%)}
+    .hero-panel{min-height:590px;position:relative;overflow:hidden;border-radius:32px;background:var(--navy);box-shadow:var(--shadow);display:flex;align-items:center}
+    .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:.88}
+    .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,32,45,.94) 0%,rgba(8,32,45,.83) 37%,rgba(8,32,45,.34) 70%,rgba(8,32,45,.12) 100%)}
+    .hero-content{position:relative;z-index:1;color:#fff;padding:70px 7%;max-width:710px}
+    .hero .eyebrow{color:#b9f2d6}
+    .hero .eyebrow:before{background:var(--orange)}
+    .hero h1 span{color:#8be0b4}
+    .hero-copy{color:rgba(255,255,255,.86);font-size:1.1rem;max-width:535px;margin-bottom:29px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hero-note{display:flex;align-items:center;gap:10px;margin-top:30px;color:rgba(255,255,255,.78);font-size:.86rem}
+    .hero-note .dot{width:8px;height:8px;border-radius:50%;background:#79dfa9;box-shadow:0 0 0 5px rgba(121,223,169,.16)}
+    .hero-float{position:absolute;z-index:2;right:35px;bottom:30px;background:#fff;border-radius:18px;padding:17px 19px;box-shadow:0 16px 40px rgba(0,0,0,.22);width:245px;color:var(--ink)}
+    .float-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:.76rem;color:var(--muted);font-weight:700}
+    .live-pill{background:#e9f8ef;color:var(--green-dark);border-radius:99px;padding:4px 8px;font-size:.65rem;font-weight:900}
+    .float-route{font-weight:850;font-size:1.04rem;letter-spacing:-.02em}
+    .float-meta{display:flex;gap:12px;color:#6d7d85;font-size:.75rem;margin-top:6px}
+    .float-line{height:1px;background:#e8eef0;margin:13px 0}
+    .float-bottom{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+    .float-bottom strong{color:var(--green-dark)}
+
+    /* Feature strip */
+    .quick-benefits{padding:0 0 26px}
+    .benefit-strip{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 35px rgba(16,45,61,.06);overflow:hidden}
+    .benefit-item{display:flex;align-items:center;gap:14px;padding:22px 25px}
+    .benefit-item+.benefit-item{border-left:1px solid var(--line)}
+    .benefit-icon{width:45px;height:45px;display:grid;place-items:center;background:var(--mint);color:var(--green-dark);border-radius:15px;flex:0 0 auto}
+    .benefit-item strong{display:block;font-size:.94rem;color:var(--navy)}
+    .benefit-item span{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+
+    /* How it works */
+    .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step-card{padding:25px 22px;border:1px solid var(--line);border-radius:20px;background:#fff;transition:transform .2s,box-shadow .2s}
+    .step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .step-number{width:39px;height:39px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900;margin-bottom:23px;font-size:.88rem}
+    .step-card p{color:var(--muted);font-size:.9rem;margin:0}
+    .step-card:nth-child(even) .step-number{background:var(--green)}
+
+    /* Passenger / driver panels */
+    .split-section{background:var(--paper)}
+    .split-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+    .audience-card{position:relative;overflow:hidden;border-radius:25px;min-height:490px;padding:36px;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+    .audience-card.driver{background:#e9f6ef;color:var(--navy)}
+    .audience-card h3{font-size:1.8rem;max-width:360px;margin:17px 0 12px}
+    .audience-card p{color:rgba(255,255,255,.78);max-width:395px}
+    .audience-card.driver p{color:#63776f}
+    .audience-card .visual{position:relative;align-self:flex-end;width:100%;max-width:390px;margin-top:20px}
+    .mini-app{background:#fff;border-radius:20px;padding:18px;color:var(--ink);box-shadow:0 20px 45px rgba(0,0,0,.18);max-width:365px;margin-left:auto}
+    .mini-app-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:850;margin-bottom:13px}
+    .mini-row{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid #edf1f2}
+    .mini-avatar{width:35px;height:35px;border-radius:12px;background:#eaf8f1;color:var(--green-dark);display:grid;place-items:center;font-weight:900;font-size:.76rem}
+    .mini-row strong{display:block;font-size:.78rem}
+    .mini-row small{display:block;color:#84929a;font-size:.68rem}
+    .mini-status{margin-left:auto;font-size:.64rem;font-weight:900;color:var(--green-dark);background:#eaf8f1;padding:5px 8px;border-radius:99px}
+    .phone-visual{width:220px;background:#fff;border:7px solid #172c38;border-radius:29px;padding:17px 13px 14px;color:var(--navy);box-shadow:0 18px 40px rgba(0,0,0,.16);transform:rotate(-4deg);margin:0 auto}
+    .phone-notch{width:55px;height:5px;background:#d8e0e2;border-radius:9px;margin:-7px auto 16px}
+    .phone-title{font-size:.78rem;font-weight:900;margin-bottom:3px}
+    .phone-sub{font-size:.62rem;color:#819098;margin-bottom:12px}
+    .seat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+    .seat{height:29px;border-radius:8px 8px 5px 5px;background:#eaf7ef;border:1px solid #cae9d6;color:var(--green-dark);font-size:.62rem;font-weight:900;display:grid;place-items:center}
+    .seat.selected{background:var(--green);border-color:var(--green);color:#fff}
+    .seat.taken{background:#edf0f1;border-color:#e0e5e7;color:#a0abb0}
+    .phone-confirm{width:100%;border:0;border-radius:99px;background:var(--green);color:#fff;padding:8px;font-size:.65rem;font-weight:900;margin-top:6px}
+    .card-link{display:inline-flex;align-items:center;gap:8px;font-weight:850;font-size:.9rem;color:#b9f2d6;margin-top:10px}
+    .driver .card-link{color:var(--green-dark)}
+
+    /* Interactive seats */
+    .seat-demo-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}
+    .seat-demo-copy p{color:var(--muted)}
+    .seat-demo-card{background:#f5faf7;border:1px solid #e1eee7;border-radius:26px;padding:28px;box-shadow:0 15px 40px rgba(16,45,61,.06)}
+    .vehicle-label{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:800;margin-bottom:17px}
+    .vehicle-shell{background:#fff;border:2px solid #dce8e3;border-radius:35px 35px 25px 25px;padding:24px 22px 20px;max-width:390px;margin:auto}
+    .driver-seat{width:62px;height:42px;border-radius:13px;background:#eaf0f2;color:#7c8a91;display:grid;place-items:center;font-size:.65rem;font-weight:900;margin:0 auto 20px}
+    .vehicle-seats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px}
+    .demo-seat{border:1px solid #cfe8d8;background:#eaf8ef;color:var(--green-dark);border-radius:10px 10px 7px 7px;height:46px;display:grid;place-items:center;font-size:.76rem;font-weight:900;cursor:pointer;transition:.15s}
+    .demo-seat:hover{border-color:var(--green);transform:translateY(-2px)}
+    .demo-seat.selected{background:var(--green);color:#fff;border-color:var(--green)}
+    .demo-seat.taken{background:#edf0f1;border-color:#e0e5e7;color:#a5b0b5;cursor:not-allowed}
+    .seat-legend{display:flex;flex-wrap:wrap;gap:15px;margin-top:19px;font-size:.75rem;color:var(--muted)}
+    .legend-item{display:flex;align-items:center;gap:6px}
+    .legend-dot{width:11px;height:11px;border-radius:4px;background:#eaf8ef;border:1px solid #cfe8d8}
+    .legend-dot.chosen{background:var(--green);border-color:var(--green)}
+    .legend-dot.full{background:#edf0f1;border-color:#e0e5e7}
+    .seat-summary{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:14px 16px;margin-top:20px;font-size:.82rem}
+    .seat-summary strong{color:var(--navy)}
+    .seat-summary span{color:var(--green-dark);font-weight:900}
+    .demo-note{font-size:.73rem;color:#84939a;margin:12px 2px 0}
+
+    /* Operations */
+    .operations{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+    .operations:after{content:"";position:absolute;width:450px;height:450px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-180px;top:-180px;box-shadow:0 0 0 50px rgba(255,255,255,.025),0 0 0 100px rgba(255,255,255,.02)}
+    .operations .eyebrow{color:#a9ebc9}
+    .operations .section-head .lead{color:#bdcbd1}
+    .operations-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .operation-card{padding:22px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);border-radius:18px;min-height:200px}
+    .operation-icon{width:43px;height:43px;border-radius:14px;background:rgba(95,216,151,.15);color:#8ce3b4;display:grid;place-items:center;margin-bottom:20px}
+    .operation-card h3{font-size:1.05rem}
+    .operation-card p{font-size:.83rem;color:#bdcbd1;margin:0}
+
+    /* Ticket */
+    .ticket-section{background:#f8fbfa}
+    .ticket-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .ticket-copy p{color:var(--muted)}
+    .ticket-card{max-width:460px;margin:auto;background:#fff;border-radius:24px;box-shadow:0 22px 60px rgba(16,45,61,.13);overflow:hidden;border:1px solid #e7edef;transform:rotate(1deg)}
+    .ticket-top{background:var(--green);color:#fff;padding:22px 25px;display:flex;align-items:center;justify-content:space-between}
+    .ticket-brand{font-weight:950;font-size:1.2rem;letter-spacing:-.05em}
+    .ticket-tag{font-size:.67rem;font-weight:900;background:rgba(255,255,255,.2);border-radius:99px;padding:6px 9px}
+    .ticket-body{padding:24px 25px}
+    .ticket-overline{font-size:.67rem;color:#83929a;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+    .ticket-destination{display:flex;align-items:center;justify-content:space-between;margin:12px 0 18px}
+    .ticket-city strong{display:block;font-size:1.12rem;color:var(--navy)}
+    .ticket-city span{font-size:.7rem;color:#829098}
+    .ticket-arrow{color:var(--green);font-size:1.5rem}
+    .ticket-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px dashed #dce5e8;padding-top:17px}
+    .ticket-details strong{display:block;font-size:.82rem;color:var(--navy)}
+    .ticket-details span{font-size:.65rem;color:#87969d}
+    .ticket-bottom{border-top:1px dashed #dce5e8;padding:16px 25px;display:flex;align-items:center;justify-content:space-between}
+    .qr-fake{width:58px;height:58px;background:repeating-conic-gradient(#193544 0 25%,white 0 50%) 0/10px 10px;border:5px solid white;outline:1px solid #e2e9eb}
+    .ticket-bottom small{color:#87969d;font-size:.65rem;display:block}
+    .ticket-bottom strong{font-size:.77rem;color:var(--green-dark)}
+
+    /* Plans */
+    .plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
+    .plan-card{border:1px solid var(--line);border-radius:23px;padding:30px;background:#fff;position:relative;overflow:hidden}
+    .plan-card.featured{border:2px solid var(--green);box-shadow:0 16px 40px rgba(32,166,106,.1)}
+    .plan-label{display:inline-flex;background:var(--mint);color:var(--green-dark);padding:6px 10px;border-radius:99px;font-weight:900;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+    .plan-card h3{font-size:1.55rem;margin:18px 0 8px}
+    .plan-card>p{font-size:.9rem;color:var(--muted);min-height:48px}
+    .plan-rule{height:1px;background:var(--line);margin:20px 0}
+    .plan-list{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+    .plan-list li{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:#536771}
+    .check{color:var(--green);font-weight:1000}
+    .plan-footnote{text-align:center;color:#87949a;font-size:.75rem;margin:22px auto 0;max-width:650px}
+
+    /* Coverage */
+    .coverage-panel{border-radius:28px;background:linear-gradient(110deg,#eaf8f1,#f5faf8);padding:52px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;overflow:hidden}
+    .coverage-panel p{color:#5f756c;max-width:520px}
+    .coverage-map{min-height:260px;position:relative;border-radius:21px;background:radial-gradient(circle at 22% 28%,#c2e8d2 0 5px,transparent 6px),radial-gradient(circle at 75% 70%,#c2e8d2 0 5px,transparent 6px),linear-gradient(135deg,#dff2e7,#c9e7d7);overflow:hidden}
+    .coverage-map:before,.coverage-map:after{content:"";position:absolute;border:2px dashed rgba(20,132,83,.48);border-radius:50%;transform:rotate(-24deg)}
+    .coverage-map:before{width:390px;height:145px;left:-28px;top:48px}
+    .coverage-map:after{width:300px;height:110px;right:-30px;bottom:12px;transform:rotate(30deg)}
+    .map-path{position:absolute;left:17%;top:24%;width:66%;height:56%;border-top:3px dashed #218e62;border-radius:50%;transform:rotate(22deg)}
+    .map-pin{position:absolute;width:36px;height:36px;border-radius:50% 50% 50% 5px;background:var(--green);transform:rotate(-45deg);box-shadow:0 7px 15px rgba(20,132,83,.25);display:grid;place-items:center}
+    .map-pin:after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+    .pin-a{left:17%;top:24%}.pin-b{left:48%;top:54%}.pin-c{right:13%;top:28%}
+    .map-caption{position:absolute;left:17px;bottom:15px;background:rgba(255,255,255,.9);border-radius:99px;padding:7px 11px;color:#527064;font-size:.67rem;font-weight:900}
+
+    /* FAQ */
+    .faq-wrap{max-width:820px;margin:0 auto;display:grid;gap:11px}
+    .faq-item{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+    .faq-question{width:100%;padding:19px 21px;border:0;background:#fff;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:850;color:var(--navy);cursor:pointer}
+    .faq-plus{width:27px;height:27px;border-radius:9px;background:var(--mint);color:var(--green-dark);display:grid;place-items:center;flex:0 0 auto;font-size:1.1rem}
+    .faq-answer{display:none;padding:0 21px 20px;color:var(--muted);font-size:.9rem}
+    .faq-item.open .faq-answer{display:block}
+    .faq-item.open .faq-plus{background:var(--green);color:white}
+
+    /* Final CTA and footer */
+    .final-cta{padding:0 0 90px}
+    .cta-panel{background:linear-gradient(115deg,#14394a,#0d2938);border-radius:27px;padding:45px 50px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;position:relative}
+    .cta-panel:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:18%;top:-160px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}
+    .cta-panel h2{font-size:clamp(1.8rem,3.5vw,2.65rem);max-width:620px;margin:0 0 10px}
+    .cta-panel p{margin:0;color:#c3d2d8}
+    .cta-actions{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;flex:0 0 auto}
+    footer{background:#0b2431;color:#d4dfe3;padding:54px 0 25px}
+    .footer-grid{display:grid;grid-template-columns:1.3fr .8fr .8fr;gap:45px;padding-bottom:42px}
+    footer .brand{color:#fff;margin-bottom:16px}
+    footer .brand small{color:#8da1a9}
+    .footer-about{color:#9fb0b7;font-size:.85rem;max-width:360px}
+    .footer-col strong{display:block;color:#fff;font-size:.86rem;margin:5px 0 15px}
+    .footer-col a{display:block;color:#9fb0b7;font-size:.82rem;margin:9px 0}
+    .footer-col a:hover{color:#8be0b4}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;justify-content:space-between;gap:20px;color:#8399a2;font-size:.73rem}
+
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(6,25,35,.67);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal-backdrop.show{display:flex}
+    .modal{background:#fff;border-radius:23px;padding:30px;width:min(480px,100%);box-shadow:0 25px 80px rgba(0,0,0,.3);position:relative;max-height:90vh;overflow:auto}
+    .modal-close{position:absolute;top:14px;right:14px;border:0;background:#f0f4f4;border-radius:10px;width:36px;height:36px;font-size:1.2rem;cursor:pointer;color:var(--navy)}
+    .modal h3{font-size:1.55rem;margin:5px 35px 8px 0}
+    .modal p{font-size:.86rem;color:var(--muted)}
+    .form-grid{display:grid;gap:12px;margin-top:18px}
+    .field label{display:block;font-size:.75rem;font-weight:850;color:#526771;margin-bottom:6px}
+    .field input,.field select{width:100%;border:1px solid #dce6e8;border-radius:11px;padding:12px 13px;outline:none;color:var(--ink);background:#fff}
+    .field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(32,166,106,.12)}
+    .form-message{display:none;margin-top:13px;background:var(--mint);color:var(--green-dark);padding:12px;border-radius:12px;font-size:.8rem;font-weight:700}
+    .form-message.show{display:block}
+    .disclaimer{font-size:.68rem;color:#8a989e;margin-top:12px}
+
+    @media(max-width:980px){
+      .nav-links{gap:16px}.nav-links a{font-size:.83rem}.nav-actions .btn-outline{display:none}
+      .hero-panel{min-height:560px}.hero-float{right:20px;bottom:20px}
+      .steps-grid{grid-template-columns:repeat(2,1fr)}.operations-grid{grid-template-columns:repeat(2,1fr)}
+      .coverage-panel{padding:38px;grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:760px){
+      .container{width:min(100% - 30px,600px)}.section{padding:70px 0}
+      .nav-wrap{height:70px}.menu-toggle{display:flex}.nav-actions>.btn{display:none}
+      .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:18px 25px 22px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 15px 24px rgba(16,45,61,.08)}
+      .nav-links.open{display:flex}.nav-links a{padding:12px 0;border-bottom:1px solid #f0f3f4;font-size:.93rem}
+      .nav-links a:last-child{border:0}
+      .hero{padding:14px 0 38px}.hero-panel{min-height:650px;align-items:flex-start;border-radius:23px}
+      .hero-photo{object-position:58% center}.hero-shade{background:linear-gradient(180deg,rgba(8,32,45,.94) 0%,rgba(8,32,45,.82) 45%,rgba(8,32,45,.38) 100%)}
+      .hero-content{padding:42px 27px 210px}.hero-float{left:23px;right:auto;bottom:20px;width:min(280px,calc(100% - 46px))}
+      .hero-copy{font-size:1rem}.benefit-strip{grid-template-columns:1fr}.benefit-item{padding:17px 20px}.benefit-item+.benefit-item{border-left:0;border-top:1px solid var(--line)}
+      .split-grid,.seat-demo-wrap,.ticket-grid,.plans-grid,.coverage-panel{grid-template-columns:1fr}
+      .audience-card{min-height:460px;padding:27px}.audience-card h3{font-size:1.6rem}
+      .seat-demo-wrap{gap:25px}.seat-demo-card{padding:20px}.ticket-grid{gap:30px}.ticket-copy{order:0}
+      .coverage-panel{padding:28px}.coverage-map{min-height:230px}
+      .cta-panel{padding:33px 27px;display:block}.cta-actions{margin-top:22px}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:30px}.footer-grid>div:first-child{grid-column:1/-1}
+      .footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}
+    }
+    @media(max-width:480px){
+      h1{font-size:2.7rem}.hero-panel{min-height:675px}.hero-content{padding:37px 22px 220px}.hero-actions .btn{width:100%}
+      .steps-grid,.operations-grid{grid-template-columns:1fr}.step-card{padding:22px}.operation-card{min-height:auto}
+      .vehicle-shell{padding:18px 14px}.demo-seat{height:42px}.seat-legend{gap:10px}
+      .ticket-body{padding:20px}.ticket-top,.ticket-bottom{padding-left:20px;padding-right:20px}
+      .footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}
+      .cta-actions .btn{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="RUTALIA, inicio">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" width="27" height="27" fill="none" aria-hidden="true"><path d="M8 27.5c6.4-1 9.2-4.2 12-10.5 2.3-5.1 6.2-7 12-6.5" stroke="white" stroke-width="3.2" stroke-linecap="round"/><path d="M25.5 7.5 33 10l-2.4 7.5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="28" r="3.5" fill="#F59A3B"/><circle cx="31.5" cy="10" r="3.5" fill="white"/></svg>
+        </span>
+        <span>RUTALIA<small>MOVILIDAD CONECTADA</small></span>
+      </a>
+      <nav class="nav-links" id="mainNav" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#pasajeros">Pasajeros</a>
+        <a href="#transportistas">Transportistas</a>
+        <a href="#suscripciones">Suscripciones</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="#como-funciona">Conocer RUTALIA</a>
+        <button class="btn btn-primary btn-sm" data-open-modal="pasajero">Quiero registrarme <span aria-hidden="true">→</span></button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-panel">
+          <img class="hero-photo" src="assets/portada-rutalia.webp" alt="Pasajeros sonrientes viajando juntos dentro de una movilidad" />
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <span class="eyebrow">Más cerca de tu próximo destino</span>
+            <h1>Tu ruta.<br><span>Tu asiento.</span><br>Tu destino.</h1>
+            <p class="hero-copy">Conectamos pasajeros y transportistas para que organizar un viaje desde tu comunidad sea más fácil, claro y conveniente.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#como-funciona">Descubre cómo funciona <span aria-hidden="true">→</span></a>
+              <button class="btn btn-light" data-open-modal="transportista">Soy transportista</button>
+            </div>
+            <div class="hero-note"><span class="dot"></span> Horarios organizados · Reservas anticipadas · Viajes conectados</div>
+          </div>
+          <div class="hero-float" aria-label="Ejemplo ilustrativo de información de viaje">
+            <div class="float-top"><span>Así de fácil se organiza tu viaje</span><span class="live-pill">EJEMPLO</span></div>
+            <div class="float-route">Tu comunidad <span style="color:#20a66a">→</span> Tu destino</div>
+            <div class="float-meta"><span>◷ Horarios visibles</span><span>◉ Asientos disponibles</span></div>
+            <div class="float-line"></div>
+            <div class="float-bottom"><span>Reserva con anticipación</span><strong>Viaja mejor ↗</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-benefits" aria-label="Ventajas principales">
+      <div class="container">
+        <div class="benefit-strip">
+          <div class="benefit-item"><div class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div><strong>Horarios a la vista</strong><span>Consulta salidas disponibles.</span></div></div>
+          <div class="benefit-item"><div class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h4M8 17h6"/></svg></div><div><strong>Reserva anticipada</strong><span>Elige tu asiento y recibe tu ticket.</span></div></div>
+          <div class="benefit-item"><div class="benefit-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div><div><strong>Mejor coordinación</strong><span>Pasajeros y conductores conectados.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Una experiencia sencilla</span>
+          <h2>Organiza tu viaje en<br>unos pocos pasos</h2>
+          <p class="lead">RUTALIA reúne la información del recorrido para que pasajeros y transportistas puedan coordinarse antes de salir.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-number">01</div><h3>Busca tu destino</h3><p>Consulta las rutas y los horarios que los transportistas tengan publicados.</p></article>
+          <article class="step-card"><div class="step-number">02</div><h3>Escoge tu asiento</h3><p>Revisa la disponibilidad y selecciona el lugar que prefieras en el vehículo.</p></article>
+          <article class="step-card"><div class="step-number">03</div><h3>Confirma tu reserva</h3><p>Realiza el pago habilitado y recibe un ticket virtual con los datos del viaje.</p></article>
+          <article class="step-card"><div class="step-number">04</div><h3>Prepárate para salir</h3><p>Consulta los detalles de la salida y mantente en contacto con el transportista.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Dos formas de conectarse</span>
+          <h2>Una plataforma.<br>Beneficios para todos.</h2>
+          <p class="lead">Cada persona encuentra herramientas pensadas para su necesidad: viajar con más previsión o administrar mejor cada salida.</p>
+        </div>
+        <div class="split-grid">
+          <article class="audience-card" id="pasajeros">
+            <div>
+              <span class="eyebrow">Para pasajeros</span>
+              <h3>Tu próximo viaje empieza antes de salir.</h3>
+              <p>Encuentra horarios, reserva tu asiento y lleva tu comprobante de viaje en formato digital.</p>
+              <a class="card-link" href="#asientos">Conoce la reserva de asientos <span>→</span></a>
+            </div>
+            <div class="visual">
+              <div class="phone-visual">
+                <div class="phone-notch"></div>
+                <div class="phone-title">Elige tu asiento</div><div class="phone-sub">Vista ilustrativa del vehículo</div>
+                <div class="seat-grid"><span class="seat selected">01</span><span class="seat">02</span><span class="seat taken">03</span><span class="seat">04</span><span class="seat">05</span><span class="seat taken">06</span><span class="seat">07</span><span class="seat">08</span></div>
+                <button class="phone-confirm" type="button">Continuar con reserva</button>
+              </div>
+            </div>
+          </article>
+          <article class="audience-card driver" id="transportistas">
+            <div>
+              <span class="eyebrow">Para transportistas</span>
+              <h3>Organiza tus salidas y aprovecha cada asiento.</h3>
+              <p>Publica horarios, administra reservas y consulta la lista de pasajeros antes de iniciar el recorrido.</p>
+              <a class="card-link" href="#herramientas">Descubre las herramientas <span>→</span></a>
+            </div>
+            <div class="visual">
+              <div class="mini-app">
+                <div class="mini-app-head"><span>Panel del transportista</span><span style="color:#20a66a">● ACTIVO</span></div>
+                <div class="mini-row"><div class="mini-avatar">AM</div><div><strong>Andrea M.</strong><small>Reserva confirmada · Asiento 02</small></div><span class="mini-status">Lista</span></div>
+                <div class="mini-row"><div class="mini-avatar">CR</div><div><strong>Carlos R.</strong><small>Reserva confirmada · Asiento 04</small></div><span class="mini-status">Cerca</span></div>
+                <div class="mini-row"><div class="mini-avatar">LP</div><div><strong>Lucía P.</strong><small>Reserva confirmada · Asiento 06</small></div><span class="mini-status" style="background:#fff4e8;color:#b86a12">Avisar</span></div>
+                <div style="margin-top:13px;border-radius:10px;background:#eaf8f1;padding:10px;text-align:center;font-size:.72rem;font-weight:900;color:#148453">Capacidad y reservas bajo control</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="asientos">
+      <div class="container seat-demo-wrap">
+        <div class="seat-demo-copy">
+          <span class="eyebrow">Elige tu lugar</span>
+          <h2>Tu asiento, reservado antes de viajar.</h2>
+          <p>La aplicación permitirá visualizar el plano del vehículo y distinguir los asientos disponibles, seleccionados y ya reservados.</p>
+          <p>Así el pasajero viaja con mayor previsión y el transportista conoce la ocupación antes de iniciar su recorrido.</p>
+          <a class="btn btn-primary" href="#suscripciones">Conoce el acceso a RUTALIA <span>→</span></a>
+        </div>
+        <div class="seat-demo-card">
+          <div class="vehicle-label"><span>Vista de ejemplo · Movilidad</span><span>12 plazas</span></div>
+          <div class="vehicle-shell">
+            <div class="driver-seat">CHOFER</div>
+            <div class="vehicle-seats" id="demoSeats" aria-label="Selector demostrativo de asientos">
+              <button class="demo-seat" data-seat="01" type="button">01</button><button class="demo-seat" data-seat="02" type="button">02</button><button class="demo-seat taken" data-seat="03" type="button" disabled>03</button><button class="demo-seat" data-seat="04" type="button">04</button>
+              <button class="demo-seat" data-seat="05" type="button">05</button><button class="demo-seat taken" data-seat="06" type="button" disabled>06</button><button class="demo-seat" data-seat="07" type="button">07</button><button class="demo-seat" data-seat="08" type="button">08</button>
+              <button class="demo-seat" data-seat="09" type="button">09</button><button class="demo-seat" data-seat="10" type="button">10</button><button class="demo-seat" data-seat="11" type="button">11</button><button class="demo-seat" data-seat="12" type="button">12</button>
+            </div>
+          </div>
+          <div class="seat-legend"><span class="legend-item"><i class="legend-dot"></i> Disponible</span><span class="legend-item"><i class="legend-dot chosen"></i> Seleccionado</span><span class="legend-item"><i class="legend-dot full"></i> Reservado</span></div>
+          <div class="seat-summary"><strong id="seatSummary">Ningún asiento seleccionado</strong><span id="seatCount">0 seleccionados</span></div>
+          <p class="demo-note">Demostración interactiva: selecciona uno o varios asientos disponibles. La reserva real se realizará desde la aplicación.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section operations" id="herramientas">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Control y coordinación</span>
+          <h2>Más claridad para cada salida.</h2>
+          <p class="lead">Herramientas pensadas para mejorar la organización del viaje y la comunicación entre pasajeros y transportistas.</p>
+        </div>
+        <div class="operations-grid">
+          <article class="operation-card"><div class="operation-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Ubicación y cercanía</h3><p>El transportista podrá consultar la ubicación compartida por los pasajeros para coordinar la llegada al vehículo.</p></article>
+          <article class="operation-card"><div class="operation-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><h3>Lista de pasajeros</h3><p>Consulta las reservas confirmadas y valida quién ya abordó antes de iniciar el recorrido.</p></article>
+          <article class="operation-card"><div class="operation-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 8h8M8 12h5"/></svg></div><h3>Contacto por WhatsApp</h3><p>Facilita el contacto con pasajeros que todavía no se encuentran cerca del punto de salida.</p></article>
+          <article class="operation-card"><div class="operation-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M6 4v6M18 4v6M5 11h14v9H5z"/><path d="m8 15 2 2 5-5"/></svg></div><h3>Paradas definidas</h3><p>El transportista establece las paradas autorizadas del recorrido para que todos conozcan dónde abordar o descender.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ticket-section">
+      <div class="container ticket-grid">
+        <div class="ticket-copy">
+          <span class="eyebrow">Tu comprobante digital</span>
+          <h2>La confirmación de tu viaje, siempre contigo.</h2>
+          <p>Después de completar una reserva y el pago correspondiente, la aplicación podrá generar un ticket virtual con la información esencial del viaje.</p>
+          <p>El ticket puede incluir el código de reserva, origen, destino, horario, asiento y datos del servicio para facilitar su validación al abordar.</p>
+          <a class="btn btn-primary" href="#suscripciones">Quiero conocer la aplicación <span>→</span></a>
+        </div>
+        <div class="ticket-card" aria-label="Ejemplo ilustrativo de ticket virtual">
+          <div class="ticket-top"><div class="ticket-brand">RUTALIA</div><span class="ticket-tag">TICKET VIRTUAL</span></div>
+          <div class="ticket-body">
+            <div class="ticket-overline">Comprobante de viaje · Ejemplo</div>
+            <div class="ticket-destination"><div class="ticket-city"><strong>Tu origen</strong><span>Punto de salida</span></div><div class="ticket-arrow">➜</div><div class="ticket-city" style="text-align:right"><strong>Tu destino</strong><span>Punto de llegada</span></div></div>
+            <div class="ticket-details"><div><span>FECHA</span><strong>Por confirmar</strong></div><div><span>HORA</span><strong>Según salida</strong></div><div><span>ASIENTO</span><strong>Reservado</strong></div></div>
+          </div>
+          <div class="ticket-bottom"><div><small>CÓDIGO DE RESERVA</small><strong>Se genera al confirmar</strong></div><div class="qr-fake" aria-hidden="true"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="suscripciones">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Acceso a la plataforma</span>
+          <h2>Un plan para cada necesidad.</h2>
+          <p class="lead">RUTALIA contempla suscripciones mensuales independientes para pasajeros y transportistas. El acceso a las funciones de la aplicación requiere una suscripción activa.</p>
+        </div>
+        <div class="plans-grid">
+          <article class="plan-card">
+            <span class="plan-label">Para pasajeros</span>
+            <h3>Viaja con previsión</h3>
+            <p>Accede a las herramientas para consultar servicios y organizar tus reservas.</p>
+            <div class="plan-rule"></div>
+            <ul class="plan-list"><li><span class="check">✓</span> Consulta de horarios y rutas publicadas.</li><li><span class="check">✓</span> Selección y reserva de asiento.</li><li><span class="check">✓</span> Ticket virtual de viaje.</li><li><span class="check">✓</span> Notificaciones y detalles de la salida.</li></ul>
+            <button class="btn btn-outline" style="width:100%" data-open-modal="pasajero">Me interesa como pasajero</button>
+          </article>
+          <article class="plan-card featured">
+            <span class="plan-label">Para transportistas</span>
+            <h3>Gestiona tus recorridos</h3>
+            <p>Administra horarios, vehículos, pasajeros y reservas desde un solo lugar.</p>
+            <div class="plan-rule"></div>
+            <ul class="plan-list"><li><span class="check">✓</span> Publicación de rutas y horarios.</li><li><span class="check">✓</span> Control de capacidad y asientos.</li><li><span class="check">✓</span> Lista y validación de pasajeros.</li><li><span class="check">✓</span> Coordinación de paradas y comunicación.</li></ul>
+            <button class="btn btn-primary" style="width:100%" data-open-modal="transportista">Quiero afiliar mi vehículo</button>
+          </article>
+        </div>
+        <p class="plan-footnote">Los precios, medios de pago, condiciones de renovación y políticas de cancelación se informarán antes de contratar la suscripción. La página presenta el modelo previsto, no una contratación activa.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="coverage-panel">
+          <div>
+            <span class="eyebrow">Conectando comunidades</span>
+            <h2>El transporte puede estar más cerca.</h2>
+            <p>RUTALIA está pensada para comunidades, poblaciones rurales y ciudades intermedias donde conocer con anticipación los horarios y los asientos disponibles puede marcar la diferencia.</p>
+            <p style="font-weight:800;color:#148453">Tu comunidad también puede ser parte de la red.</p>
+            <button class="btn btn-primary" data-open-modal="comunidad">Quiero proponer una ruta <span>→</span></button>
+          </div>
+          <div class="coverage-map" aria-label="Ilustración de una red de rutas que conecta comunidades">
+            <span class="map-path"></span><span class="map-pin pin-a"></span><span class="map-pin pin-b"></span><span class="map-pin pin-c"></span><span class="map-caption">Una red de destinos por conectar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Resolvemos tus dudas</span>
+          <h2>Preguntas frecuentes</h2>
+          <p class="lead">Conoce algunas respuestas sobre el funcionamiento previsto de RUTALIA.</p>
+        </div>
+        <div class="faq-wrap">
+          <div class="faq-item"><button class="faq-question" type="button"><span>¿Cómo puedo reservar un asiento?</span><span class="faq-plus">+</span></button><div class="faq-answer">Desde la aplicación podrás consultar las rutas y horarios publicados, elegir un asiento disponible, completar el pago habilitado y recibir un ticket virtual.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>¿La reserva garantiza mi asiento?</span><span class="faq-plus">+</span></button><div class="faq-answer">La reserva deberá quedar confirmada por el sistema después de validar el pago. La aplicación estará diseñada para no permitir que se confirme más de una reserva para el mismo asiento.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>¿Cómo sabe el transportista quién llegó?</span><span class="faq-plus">+</span></button><div class="faq-answer">El diseño contempla herramientas de ubicación compartida, validación al abordar y contacto con el pasajero. La ubicación GPS requerirá permisos del usuario y no reemplazará la confirmación de abordaje.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>¿Quién puede publicar una ruta?</span><span class="faq-plus">+</span></button><div class="faq-answer">Los propietarios o conductores que completen el registro y la verificación que establezca RUTALIA podrán solicitar la afiliación de su vehículo y publicar sus recorridos.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>¿Necesito una suscripción para usar la aplicación?</span><span class="faq-plus">+</span></button><div class="faq-answer">Sí. El modelo previsto contempla una suscripción mensual activa para pasajeros y otra para transportistas. Las tarifas y condiciones se comunicarán antes del lanzamiento comercial.</div></div>
+          <div class="faq-item"><button class="faq-question" type="button"><span>¿RUTALIA ya está operando?</span><span class="faq-plus">+</span></button><div class="faq-answer">Esta página es una presentación inicial del proyecto. La disponibilidad de rutas, los pagos y las reservas reales dependerán del lanzamiento de la aplicación y de la afiliación de transportistas en cada zona.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <div class="cta-panel">
+          <div><h2>Hagamos que cada comunidad esté mejor conectada.</h2><p>Regístrate para conocer las novedades de RUTALIA y participar en el lanzamiento.</p></div>
+          <div class="cta-actions"><button class="btn btn-primary" data-open-modal="pasajero">Soy pasajero</button><button class="btn btn-light" data-open-modal="transportista">Soy transportista</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#inicio"><span class="brand-mark"><svg viewBox="0 0 40 40" width="27" height="27" fill="none"><path d="M8 27.5c6.4-1 9.2-4.2 12-10.5 2.3-5.1 6.2-7 12-6.5" stroke="white" stroke-width="3.2" stroke-linecap="round"/><path d="M25.5 7.5 33 10l-2.4 7.5" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="28" r="3.5" fill="#F59A3B"/><circle cx="31.5" cy="10" r="3.5" fill="white"/></svg></span><span>RUTALIA<small>MOVILIDAD CONECTADA</small></span></a>
+          <p class="footer-about">Tu ruta, tu asiento, tu destino. Una plataforma digital pensada para conectar pasajeros y transportistas en comunidades y poblaciones con opciones limitadas de transporte.</p>
+        </div>
+        <div class="footer-col"><strong>Explora</strong><a href="#como-funciona">Cómo funciona</a><a href="#pasajeros">Pasajeros</a><a href="#transportistas">Transportistas</a><a href="#suscripciones">Suscripciones</a></div>
+        <div class="footer-col"><strong>Información</strong><a href="#preguntas">Preguntas frecuentes</a><a href="#herramientas">Herramientas</a><a href="#inicio">Volver al inicio ↑</a></div>
+      </div>
+      <div class="footer-bottom"><div>© <span id="year"></span> RUTALIA. Todos los derechos reservados.</div><span>Tu ruta, tu asiento, tu destino.</span></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="interestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>
+      <span class="eyebrow">Sé parte de RUTALIA</span>
+      <h3 id="modalTitle">Recibe información del lanzamiento</h3>
+      <p id="modalIntro">Déjanos tus datos de interés. Este formulario es una demostración visual y todavía no envía información a un servidor.</p>
+      <form id="interestForm" class="form-grid">
+        <div class="field"><label for="fullName">Nombre</label><input id="fullName" name="fullName" type="text" placeholder="Tu nombre" required /></div>
+        <div class="field"><label for="phone">Teléfono / WhatsApp</label><input id="phone" name="phone" type="tel" placeholder="Tu número de contacto" required /></div>
+        <div class="field"><label for="interestType">Me interesa como</label><select id="interestType" name="interestType"><option value="pasajero">Pasajero</option><option value="transportista">Transportista</option><option value="comunidad">Representante de una comunidad</option></select></div>
+        <div class="field"><label for="location">Comunidad o localidad</label><input id="location" name="location" type="text" placeholder="¿Desde dónde viajarías u operarías?" /></div>
+        <button class="btn btn-primary" type="submit">Enviar interés <span>→</span></button>
+      </form>
+      <div class="form-message" id="formMessage" role="status">¡Gracias por tu interés! Este formulario es demostrativo: todavía no se ha enviado ni guardado información.</div>
+      <div class="disclaimer">Antes de publicar la web, conecta este formulario a un servicio seguro de recepción de datos y añade tu política de privacidad.</div>
+    </div>
+  </div>
+
+  <script>
+    // Menú adaptable para teléfonos.
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      const opened = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(opened));
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Selector demostrativo de asientos.
+    const chosenSeats = new Set();
+    const seatButtons = document.querySelectorAll('.demo-seat:not(.taken)');
+    const seatSummary = document.getElementById('seatSummary');
+    const seatCount = document.getElementById('seatCount');
+    seatButtons.forEach(button => button.addEventListener('click', () => {
+      const number = button.dataset.seat;
+      if (chosenSeats.has(number)) {
+        chosenSeats.delete(number);
+        button.classList.remove('selected');
+      } else {
+        chosenSeats.add(number);
+        button.classList.add('selected');
+      }
+      const ordered = [...chosenSeats].sort();
+      seatSummary.textContent = ordered.length ? 'Asientos: ' + ordered.join(', ') : 'Ningún asiento seleccionado';
+      seatCount.textContent = ordered.length + (ordered.length === 1 ? ' seleccionado' : ' seleccionados');
+    }));
+
+    // Preguntas frecuentes.
+    document.querySelectorAll('.faq-question').forEach(question => question.addEventListener('click', () => {
+      const item = question.closest('.faq-item');
+      item.classList.toggle('open');
+      question.querySelector('.faq-plus').textContent = item.classList.contains('open') ? '−' : '+';
+    }));
+
+    // Formulario de interés: modo demostración local, sin envío a servidor.
+    const modal = document.getElementById('interestModal');
+    const form = document.getElementById('interestForm');
+    const typeSelect = document.getElementById('interestType');
+    const formMessage = document.getElementById('formMessage');
+    function openModal(type) {
+      typeSelect.value = type || 'pasajero';
+      formMessage.classList.remove('show');
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('fullName').focus(), 80);
+    }
+    function closeModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-open-modal]').forEach(button => button.addEventListener('click', () => openModal(button.dataset.openModal)));
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      formMessage.classList.add('show');
+      form.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+RUTALIA - Página web de presentación
+
+ARCHIVOS
+- index.html: página web completa (HTML, CSS y JavaScript incluidos).
+- assets/portada-rutalia.webp: imagen principal creada para la portada.
+- ABRIR-RUTALIA.bat: acceso rápido para abrir la página en el navegador predeterminado de Windows.
+
+CÓMO ABRIR
+1. Extrae la carpeta rutalia-web del archivo ZIP.
+2. Haz doble clic en ABRIR-RUTALIA.bat o abre index.html con Chrome, Edge o Firefox.
+3. Para publicar, sube index.html y la carpeta assets a tu hosting manteniendo la misma estructura.
+
+IMPORTANTE
+Esta es una página institucional de presentación con demostraciones interactivas. No incluye todavía servidor, base de datos, autenticación, pagos reales, GPS operativo, envío de formularios ni conexión real con WhatsApp. Esas funciones deben integrarse en el desarrollo de la aplicación y backend.
